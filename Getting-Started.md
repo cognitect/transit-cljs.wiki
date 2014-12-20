@@ -156,7 +156,8 @@ That's it, we can now write out `Rect` instances!
                 Size  (SizeHandler.)
                 Rect  (RectHandler.)}})
 
-(t/write w arect) ;; => "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}"
+(t/write w arect) 
+;; => "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}"
 ```
 
 ### Reading Custom Types
@@ -172,7 +173,7 @@ Now that we can write custom types we will want to be able read them.
        "rect"  (fn [[origin size]] (Rect. origin size))}}))
 
 (t/read r "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}""{\"~#rect\":[null,{\"~#size\":[150,150]}]}")
-;; => #try-transit.core.Rect{:origin #try-transit.core.Point{:x 0, :y 0}, :size #try-transit.core.Size{:width 150, :height 150}}
+;; => #try-transit.Rect{:origin #try-transit.Point{:x 0, :y 0}, :size #try-transit.Size{:width 150, :height 150}}
 ```
 
 Reading is considerably simpler. When a tagged value is encountered the
