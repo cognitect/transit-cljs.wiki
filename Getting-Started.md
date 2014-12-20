@@ -66,8 +66,6 @@ And now the result of writing map-like values is easier to read:
 (t/write wv {:foo "bar"}) ;; "{\"~:foo\":\"bar\"}"
 ```
 
-This will return the string `"{\"~:foo\":\"bar\"}"`.
-
 ### Writing Custom Values
 
 Being able to easily write out graphs of ClojureScript values is one
