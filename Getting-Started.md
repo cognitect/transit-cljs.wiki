@@ -78,9 +78,9 @@ need no special treatment.
 To demonstrate this lets define some simple geometry primitives:
 
 ```clojure
-(deftype Rect [orgiin size])
-(deftype Point [x y])
-(deftype Size [width height])
+(defrecord Rect [orgiin size])
+(defrecord Point [x y])
+(defrecord Size [width height])
 
 (def arect (Rect. (Point. 0 0) (Size. 150 150)))
 ```
@@ -156,7 +156,30 @@ That's it, we can now write out `Rect` instances!
                 Size  (SizeHandler.)
                 Rect  (RectHandler.)}})
 
-(t/write w arect) ;; => "{\"~#rect\":[null,{\"~#size\":[150,150]}]}"
+(t/write w arect) ;; => "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}"
 ```
 
 ### Reading Custom Types
+
+Now that we can write custom types we will want to be able read them.
+
+``` clojure
+(def r
+  (t/reader :json
+    {:handlers 
+      {"point" (fn [[x y]] (Point. x y))
+       "size"  (fn [[width height]] (Size. width height))
+       "rect"  (fn [[origin size]] (Rect. origin size))}}))
+
+(t/read r "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}""{\"~#rect\":[null,{\"~#size\":[150,150]}]}")
+;; => #try-transit.core.Rect{:origin #try-transit.core.Point{:x 0, :y 0}, :size #try-transit.core.Size{:width 150, :height 150}}
+```
+
+Reading is considerably simpler. When a tagged value is encountered the
+corresponding handler is invoked with the representation that was
+written on the wire - in our case we just used arrays (we could
+have used maps).
+
+Notice that the `Rect` handler doesn't need to instantiate `Point` or
+`Size`. Again transit-cljs is recursive and these will have already
+been instantiated for you.
