@@ -10,7 +10,7 @@ reader:
 (def r (t/reader :json))
 ```
 
-Currently `:json` is the only type of reader available. Given a
+Currently `:json` is the only type of reader available. Given
 a reader you can invoke `cognitect.transit/read`.
 
 For example reading a vector:
