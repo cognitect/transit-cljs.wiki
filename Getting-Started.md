@@ -172,7 +172,7 @@ Now that we can write custom types we will want to be able read them.
        "size"  (fn [[width height]] (Size. width height))
        "rect"  (fn [[origin size]] (Rect. origin size))}}))
 
-(t/read r "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}""{\"~#rect\":[null,{\"~#size\":[150,150]}]}")
+(t/read r "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}")
 ;; => #try-transit.Rect{:origin #try-transit.Point{:x 0, :y 0}, :size #try-transit.Size{:width 150, :height 150}}
 ```
 
