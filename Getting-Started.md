@@ -150,9 +150,10 @@ That's it, we can now write out `Rect` instances!
 ```clojure
 (def w
   (t/writer :json-verbose
-    {:handlers {Point (PointHandler.)
-                Size  (SizeHandler.)
-                Rect  (RectHandler.)}})
+    {:handlers 
+      {Point (PointHandler.)
+       Size  (SizeHandler.)
+       Rect  (RectHandler.)}})
 
 (t/write w arect) 
 ;; => "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}"
