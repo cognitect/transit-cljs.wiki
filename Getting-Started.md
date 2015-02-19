@@ -76,7 +76,7 @@ need no special treatment.
 To demonstrate this lets define some simple geometry primitives:
 
 ```clojure
-(defrecord Rect [orgiin size])
+(defrecord Rect [origin size])
 (defrecord Point [x y])
 (defrecord Size [width height])
 
