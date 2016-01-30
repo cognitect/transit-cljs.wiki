@@ -153,7 +153,7 @@ That's it, we can now write out `Rect` instances!
     {:handlers 
       {Point (PointHandler.)
        Size  (SizeHandler.)
-       Rect  (RectHandler.)}})
+       Rect  (RectHandler.)}}))
 
 (t/write w arect) 
 ;; => "{\"~#rect\":[{\"~#point\":[0,0]},{\"~#size\":[150,150]}]}"
